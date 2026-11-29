@@ -355,7 +355,8 @@ def test_estudo_de_caso_zonas_de_referencia(fmeca_caso):
     assert decisoes[7].zona is Zona.PRIORIDADE_ALTA   # sensor de fluxo
     assert decisoes[8].zona is Zona.PRIORIDADE_ALTA   # valvula expiratoria
     assert decisoes[14].zona is Zona.PRIORIDADE_ALTA  # sensor de pressao
-    assert decisoes[9].zona is Zona.PRIORIDADE_MEDIA        # entrada de ar
+    assert decisoes[9].zona is Zona.PRIORIDADE_ALTA   # entrada de ar
+    assert decisoes[13].zona is Zona.PRIORIDADE_MEDIA       # bateria
     assert decisoes[20].zona is Zona.PRIORIDADE_MEDIA       # valvula inspiratoria
     assert decisoes[6].zona is Zona.PRIORIDADE_MEDIA        # celula de O2
     assert decisoes[1].zona is Zona.PRIORIDADE_BAIXA         # circuito, consumivel
@@ -365,8 +366,8 @@ def test_estudo_de_caso_zonas_de_referencia(fmeca_caso):
     por_zona = {}
     for d in decisoes.values():
         por_zona[d.zona] = por_zona.get(d.zona, 0) + 1
-    assert por_zona[Zona.PRIORIDADE_ALTA] == 7
-    assert por_zona[Zona.PRIORIDADE_MEDIA] == 5
+    assert por_zona[Zona.PRIORIDADE_ALTA] == 8
+    assert por_zona[Zona.PRIORIDADE_MEDIA] == 4
     assert por_zona[Zona.PRIORIDADE_BAIXA] == 8
 
 
@@ -377,7 +378,7 @@ def test_estudo_de_caso_corte_mais_alto_reduz_a_prioridade_alta(
     frouxo = decidir(fmeca_caso, zonas=ParametrosZona(criticidade_alta=80))
     n_apertado = sum(1 for d in apertado if d.zona is Zona.PRIORIDADE_ALTA)
     n_frouxo = sum(1 for d in frouxo if d.zona is Zona.PRIORIDADE_ALTA)
-    assert n_apertado == 7
+    assert n_apertado == 8
     assert n_frouxo == 5
     assert n_frouxo < n_apertado
 
@@ -573,9 +574,9 @@ def test_agrupar_ignora_modos_sem_criticidade_ou_sem_deteccao():
 
 
 def test_estudo_de_caso_posicoes_coincidentes(fmeca_caso):
-    """Regressao: os 42 modos do ventilador ocupam 33 posicoes distintas."""
+    """Regressao: os 42 modos do ventilador ocupam 34 posicoes distintas."""
     grupos = agrupar_por_posicao(fmeca_caso.modos)
     assert sum(len(ids) for ids in grupos.values()) == 42
-    assert len(grupos) == 33
+    assert len(grupos) == 34
     assert grupos[(9, 6)] == ["2.1", "2.2", "3.1", "3.2"]
     assert grupos[(50, 4)] == ["18.1", "18.2"]

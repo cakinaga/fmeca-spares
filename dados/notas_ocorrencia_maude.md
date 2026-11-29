@@ -34,7 +34,7 @@ atribuídas em relação ao total de 146:
 
 Dentro de cada faixa, a escolha entre a nota menor e a maior foi feita na
 análise, componente a componente. Componentes sem nenhuma notificação
-receberam O = 1. Nenhum componente ficou com as notas 4, 8 ou 10.
+receberam O = 1. Nenhum componente ficou com as notas 8 ou 10.
 
 ## Distribuição e notas atribuídas
 
@@ -46,9 +46,9 @@ receberam O = 1. Nenhum componente ficou com as notas 4, 8 ou 10.
 | 8 | Válvula expiratória | 11 | 7,5% | 5–6 | 6 |
 | 18 | Válvula misturadora de O2 | 6 | 4,1% | 5–6 | 5 |
 | 7 | Sensor de fluxo | 5 | 3,4% | 5–6 | 5 |
-| 13 | Bateria interna recarregável | 3 | 2,1% | 3–4 | 3 |
-| 14 | Sensor de pressão | 3 | 2,1% | 3–4 | 3 |
-| 9 | Conjunto de entrada de ar / Válvula ambiente | 3 | 2,1% | 3–4 | 3 |
+| 13 | Bateria interna recarregável | 3 | 2,1% | 3–4 | 4 |
+| 14 | Sensor de pressão | 3 | 2,1% | 3–4 | 4 |
+| 9 | Conjunto de entrada de ar / Válvula ambiente | 3 | 2,1% | 3–4 | 4 |
 | 15 | Cabo VU–IP | 2 | 1,4% | 3–4 | 3 |
 | 16 | Fonte de alimentação interna | 2 | 1,4% | 3–4 | 3 |
 | 20 | Válvula inspiratória | 2 | 1,4% | 3–4 | 3 |
