@@ -80,11 +80,11 @@ parado *a mais* por não haver a peça em estoque. Vem da coluna `Lead time
 
 O cruzamento das duas faixas produz a matriz de zonas de prioridade:
 
-|                       | Lead time curto | Lead time médio | Lead time longo |
-| --------------------- | --------------- | --------------- | --------------- |
-| **Criticidade alta**  | Prioridade média | Prioridade alta | Prioridade alta |
-| **Criticidade média** | Prioridade baixa | Prioridade média | Prioridade alta |
-| **Criticidade baixa** | Prioridade baixa | Prioridade baixa | Prioridade média |
+|                       | Criticidade baixa | Criticidade média | Criticidade alta |
+| --------------------- | ----------------- | ----------------- | ---------------- |
+| **Lead time longo**   | Prioridade média  | Prioridade alta   | Prioridade alta  |
+| **Lead time médio**   | Prioridade baixa  | Prioridade média  | Prioridade alta  |
+| **Lead time curto**   | Prioridade baixa  | Prioridade baixa  | Prioridade média |
 
 Cada zona diz quantos dos dois eixos sustentam a posse antecipada da peça, e
 traz uma recomendação de estoque que é leitura dessa prioridade, não a saída
