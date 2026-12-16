@@ -3,6 +3,13 @@
 **Interface online:** <https://fmeca-spares.streamlit.app> — abre no navegador,
 sem instalação, com o estudo de caso de demonstração carregado.
 
+**Vídeo demonstrativo:** <https://youtu.be/0_935Md_L74> — tutorial de uso, do
+carregamento do formulário FMECA à exportação dos resultados.
+
+Produção técnica do Trabalho de Conclusão de Curso em Engenharia Biomédica de
+Chiara Y. H. Akinaga, com orientação do Prof. Dr. Matheus Cardoso Moraes
+(Instituto de Ciência e Tecnologia, Unifesp, 2026).
+
 **Aplicativo web para decisão de estoque de peças de reposição na Engenharia
 Clínica baseado em FMECA e lead time: estudo de caso em ventilador pulmonar.**
 
@@ -86,6 +93,10 @@ O cruzamento das duas faixas produz a matriz de zonas de prioridade:
 | **Lead time médio**   | Prioridade baixa  | Prioridade média  | Prioridade alta  |
 | **Lead time curto**   | Prioridade baixa  | Prioridade baixa  | Prioridade média |
 
+Na interface, a aba «Matriz de zonas» segue a mesma orientação: lead time
+no eixo vertical, com a faixa longa em cima, e Criticidade no eixo
+horizontal, com a faixa alta à direita.
+
 Cada zona diz quantos dos dois eixos sustentam a posse antecipada da peça, e
 traz uma recomendação de estoque que é leitura dessa prioridade, não a saída
 do modelo:
@@ -104,9 +115,9 @@ de reposição exige taxa de consumo e custo de posse, que o modelo não tem.
 A matriz é monótona nos dois eixos: subir a Criticidade ou o lead time nunca
 reduz a prioridade. Duas leituras merecem registro. Na zona média, apenas um
 dos eixos sustenta a posse: criticidade alta com fornecimento em menos de uma
-semana, ou criticidade baixa com fornecimento longo. A entrada efetiva da peça
-em estoque depende então do custo de posse do item, que o modelo não
-monetiza, e por isso a recomendação é avaliar caso a caso. Já o lead time
+semana, ou criticidade baixa com fornecimento longo. A incorporação da peça
+ao estoque depende então de informações internas da instituição, e por isso
+a recomendação é avaliar caso a caso. Já o lead time
 longo sustenta a prioridade alta sozinho a partir da faixa média de
 Criticidade, porque mais de um mês de equipamento indisponível não se
 recupera com pedido de compra.
@@ -139,8 +150,8 @@ Toda a carga empírica está num único número: `custo_leito_dia`.
 
 O padrão é a **diária de UTI II adulto da tabela do SUS**, procedimento SIGTAP
 `08.02.01.008-3`, fixada em **R$ 600,00** (R$ 510,00 de Serviço Hospitalar mais
-R$ 90,00 de Serviço Profissional) pela **Portaria GM/MS nº 160, de 25 de
-fevereiro de 2022**. Para UTI III adulto, procedimento `08.02.01.009-1`, a
+R$ 90,00 de Serviço Profissional) pela **Portaria GM/MS nº 160, de 27 de
+janeiro de 2022**, republicada no DOU de 25 de fevereiro de 2022. Para UTI III adulto, procedimento `08.02.01.009-1`, a
 diária é de R$ 700,00 (`DIARIA_UTI_III_SUS`).
 
 A leitura é de custo de oportunidade: é o valor que a unidade deixa de faturar
@@ -360,6 +371,8 @@ mudança a ser deliberada.
 - **A Ocorrência é atribuída por componente, não por modo de falha.** Todos os
   modos de um mesmo componente compartilham a nota, de modo que o RPN varia
   entre eles apenas por Severidade e Detecção.
+- **O espaço disponível no almoxarifado não é considerado.** A prioridade
+  não leva em conta onde e quanto se pode estocar.
 - **O preço da peça não é considerado.** A decisão não pesa a exposição anual
   contra o capital imobilizado em estoque.
 - **Não houve validação em campo.** Os limiares padrão são argumentados a
@@ -373,10 +386,9 @@ depósito no Zenodo.
 
 ## Referências dos parâmetros de custo
 
-BRASIL. Ministério da Saúde. **Portaria GM/MS nº 160, de 25 de fevereiro de
-2022** (republicada). Altera os valores das diárias de Unidade de Terapia
-Intensiva na Tabela de Procedimentos, Medicamentos, Órteses, Próteses e
-Materiais Especiais do SUS. Procedimentos 08.02.01.008-3 (UTI II adulto,
+BRASIL. Ministério da Saúde. **Portaria GM/MS nº 160, de 27 de janeiro de
+2022** (republicada no DOU de 25 de fevereiro de 2022). Concede reajuste nos
+valores dos procedimentos de Diária de Unidade de Terapia Intensiva. Procedimentos 08.02.01.008-3 (UTI II adulto,
 R$ 600,00) e 08.02.01.009-1 (UTI III adulto, R$ 700,00). Disponível em:
 https://bvsms.saude.gov.br/bvs/saudelegis/gm/2022/prt0160_25_02_2022_rep.html
 
