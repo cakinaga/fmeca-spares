@@ -43,7 +43,7 @@ from .parametros import (
 
 FONTE_DIARIA_SUS = (
     "Diária de UTI {tipo} adulto da tabela do SUS, procedimento SIGTAP "
-    "{codigo}, Portaria GM/MS nº 160, de 25 de fevereiro de 2022."
+    "{codigo}, Portaria GM/MS nº 160, de 27 de janeiro de 2022."
 )
 
 

@@ -281,7 +281,7 @@ def _parametros_custo():
                 f"O padrão é a diária de UTI II adulto do SUS (R$ "
                 f"{DIARIA_UTI_II_SUS:.2f}, SIGTAP 08.02.01.008-3); a de UTI III é "
                 f"R$ {DIARIA_UTI_III_SUS:.2f} (SIGTAP 08.02.01.009-1). Portaria "
-                "GM/MS nº 160, de 25 de fevereiro de 2022. É o valor que a unidade "
+                "GM/MS nº 160, de 27 de janeiro de 2022. É o valor que a unidade "
                 "deixa de faturar por dia de leito bloqueado."
             ),
         )
@@ -480,18 +480,20 @@ def _grade_zonas(decisoes, zonas: ParametrosZona) -> None:
         f"{zonas.lead_time_curto_dias:g} < médio ≤ {zonas.lead_time_longo_dias:g} < longo"
     )
 
-    faixas_c = [FaixaCriticidade.ALTA, FaixaCriticidade.MEDIA, FaixaCriticidade.BAIXA]
-    faixas_l = [FaixaLeadTime.CURTO, FaixaLeadTime.MEDIO, FaixaLeadTime.LONGO]
+    # lead time no eixo vertical (longo em cima) e Criticidade no horizontal
+    # (alta a direita)
+    faixas_l = [FaixaLeadTime.LONGO, FaixaLeadTime.MEDIO, FaixaLeadTime.CURTO]
+    faixas_c = [FaixaCriticidade.BAIXA, FaixaCriticidade.MEDIA, FaixaCriticidade.ALTA]
 
     cabecalho = st.columns([1.1, 2, 2, 2])
     cabecalho[0].markdown("&nbsp;", unsafe_allow_html=True)
-    for col, fl in zip(cabecalho[1:], faixas_l):
-        col.markdown(f"**Lead time {fl.rotulo.lower()}**")
+    for col, fc in zip(cabecalho[1:], faixas_c):
+        col.markdown(f"**Criticidade {fc.rotulo.lower()}**")
 
-    for fc in faixas_c:
+    for fl in faixas_l:
         linha = st.columns([1.1, 2, 2, 2])
-        linha[0].markdown(f"**Criticidade {fc.rotulo.lower()}**")
-        for col, fl in zip(linha[1:], faixas_l):
+        linha[0].markdown(f"**Lead time {fl.rotulo.lower()}**")
+        for col, fc in zip(linha[1:], faixas_c):
             zona = MATRIZ_ZONAS[(fc, fl)]
             itens = [
                 d

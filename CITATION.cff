@@ -1,8 +1,7 @@
 cff-version: 1.2.0
 title: >-
   fmeca-spares: aplicativo web para decisão de estoque de peças de
-  reposição na Engenharia Clínica baseado em FMECA e lead time: estudo de
-  caso em ventilador pulmonar
+  reposição baseado em FMECA
 message: >-
   Se este software for utilizado, por favor cite-o conforme os metadados
   abaixo.

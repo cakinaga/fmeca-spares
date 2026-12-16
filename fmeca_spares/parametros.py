@@ -241,7 +241,7 @@ class ParametrosDeteccao:
 
 
 # Diarias de UTI adulto na tabela do SUS (SIGTAP 08.02.01.008-3 e
-# 08.02.01.009-1), Portaria GM/MS no 160, de 25 de fevereiro de 2022.
+# 08.02.01.009-1), Portaria GM/MS no 160, de 27 de janeiro de 2022.
 DIARIA_UTI_II_SUS = 600.0
 DIARIA_UTI_III_SUS = 700.0
 
